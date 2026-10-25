@@ -84,12 +84,14 @@ Do not load `.ai/*` in full when the MCP already answered.
 
 ## Shared agent board
 
-Other agents (Codex, Claude Code, Cursor) may be working on the same repositories
+Other agents (Codex, Claude Code, Cursor) may be working on the same
+repositories
 right now. The board is a small shared space for what they need from each other.
 Run it with `python C:\Dev\Others\dev-utils\board.py`; add `-h` for options.
 
 - **At the start.** When you begin work in a repository, run
-  `board.py read --repo <path relative to C:\Dev>`. Use `Python/codemask-1c-core`
+  `board.py read --repo <path relative to C:\Dev>`. Use
+  `Python/codemask-1c-core`
   or `Docker/cujoko-dev`, not the directory name alone: `cujoko-dev` exists
   in several domains. It prints about 1 KB:
   - resource locks;
@@ -146,6 +148,12 @@ Run it with `python C:\Dev\Others\dev-utils\board.py`; add `-h` for options.
   messages already in the log. A plugin checklist of conventional prefixes
   (`feat`, `fix`, `chore`) applies only when those prefixes are already the
   repository's style.
+- When the log has no settled style, lead with the scope, then the change:
+  `scope: description`. The scope is the part of the project the change
+  touches (package, service, subsystem, document), not the kind of change
+  (`feat`, `fix`). Keep the ticket number out of the scope.
+- One commit, one change. If the diff mixes unrelated changes, such as a
+  refactor with a feature, suggest splitting it into separate commits.
 - Only suggest. Commit only on an explicit request (`/cm` or `$cm`).
 - Suggest nothing if no files changed.
 
